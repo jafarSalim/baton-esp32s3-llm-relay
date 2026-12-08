@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#9c9c9c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2230"/><stop offset="1" stop-color="#141a24"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="520" rx="22" fill="#0d1117"/>
+  <text x="40" y="52" fill="#efefef" font-size="22" font-weight="700">How Baton is put together</text>
+  <text x="40" y="78" fill="#9c9c9c" font-size="14">one board, one web page, as many models as you have keys for</text>
+
+  <!-- browser -->
+  <rect x="40" y="150" width="220" height="250" rx="16" fill="#161b22" stroke="#30363d"/>
+  <circle cx="62" cy="172" r="4.5" fill="#ec4647"/><circle cx="78" cy="172" r="4.5" fill="#f2a600"/><circle cx="94" cy="172" r="4.5" fill="#00b894"/>
+  <text x="60" y="212" fill="#efefef" font-size="16" font-weight="600">Your browser</text>
+  <text x="60" y="236" fill="#9c9c9c" font-size="13">phone or laptop on the</text>
+  <text x="60" y="254" fill="#9c9c9c" font-size="13">same Wi-Fi</text>
+  <rect x="60" y="276" width="180" height="26" rx="13" fill="#21262d"/>
+  <text x="76" y="294" fill="#c9d1d9" font-size="12.5">http://baton.local/</text>
+  <text x="60" y="334" fill="#9c9c9c" font-size="12.5">chat · research · settings</text>
+  <text x="60" y="354" fill="#9c9c9c" font-size="12.5">history kept in the browser</text>
+  <text x="60" y="374" fill="#9c9c9c" font-size="12.5">10 KB gzipped page</text>
+
+  <!-- esp32 -->
+  <rect x="345" y="110" width="410" height="330" rx="18" fill="url(#chip)" stroke="#338ced" stroke-opacity=".55" stroke-width="1.5"/>
+  <text x="370" y="146" fill="#efefef" font-size="17" font-weight="700">ESP32-S3</text>
+  <text x="456" y="146" fill="#9c9c9c" font-size="13">240 MHz · 512 KB SRAM · 8 MB PSRAM</text>
+  <g font-size="13.5">
+    <rect x="370" y="166" width="170" height="54" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <text x="384" y="189" fill="#efefef" font-weight="600">Web server</text>
+    <text x="384" y="208" fill="#9c9c9c" font-size="12">page + /api/* + SSE</text>
+    <rect x="560" y="166" width="170" height="54" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <text x="574" y="189" fill="#efefef" font-weight="600">Settings (NVS)</text>
+    <text x="574" y="208" fill="#9c9c9c" font-size="12">model list, keys stay here</text>
+    <rect x="370" y="236" width="360" height="74" rx="10" fill="#0d1117" stroke="#338ced" stroke-opacity=".7"/>
+    <text x="384" y="261" fill="#338ced" font-weight="700">Relay</text>
+    <text x="434" y="261" fill="#9c9c9c" font-size="12">streams from model 1; on quota / limit / error</text>
+    <text x="384" y="280" fill="#9c9c9c" font-size="12">hands the unfinished answer to model 2, 3, …</text>
+    <text x="384" y="299" fill="#9c9c9c" font-size="12">prefill where the API allows it, echo prompt elsewhere</text>
+    <rect x="370" y="326" width="170" height="54" rx="10" fill="#0d1117" stroke="#e76624" stroke-opacity=".7"/>
+    <text x="384" y="349" fill="#e76624" font-weight="700">Seam stitcher</text>
+    <text x="384" y="368" fill="#9c9c9c" font-size="12">drops echoes, preambles</text>
+    <rect x="560" y="326" width="170" height="54" rx="10" fill="#0d1117" stroke="#00a888" stroke-opacity=".7"/>
+    <text x="574" y="349" fill="#00a888" font-weight="700">Research</text>
+    <text x="574" y="368" fill="#9c9c9c" font-size="12">search, read, cite</text>
+    <text x="370" y="418" fill="#9c9c9c" font-size="12">HTTPS · 15 root CAs · OpenAI, Anthropic and Gemini formats</text>
+  </g>
+
+  <!-- providers -->
+  <g font-size="13.5">
+    <rect x="840" y="110" width="220" height="44" rx="12" fill="#161b22" stroke="#30363d"/><circle cx="862" cy="132" r="6" fill="#338ced"/><text x="878" y="137" fill="#efefef">Groq</text><text x="990" y="137" fill="#9c9c9c" font-size="12">free tier</text>
+    <rect x="840" y="164" width="220" height="44" rx="12" fill="#161b22" stroke="#30363d"/><circle cx="862" cy="186" r="6" fill="#e76624"/><text x="878" y="191" fill="#efefef">Gemini</text><text x="990" y="191" fill="#9c9c9c" font-size="12">free tier</text>
+    <rect x="840" y="218" width="220" height="44" rx="12" fill="#161b22" stroke="#30363d"/><circle cx="862" cy="240" r="6" fill="#00a888"/><text x="878" y="245" fill="#efefef">OpenRouter</text><text x="990" y="245" fill="#9c9c9c" font-size="12">:free</text>
+    <rect x="840" y="272" width="220" height="44" rx="12" fill="#161b22" stroke="#30363d"/><circle cx="862" cy="294" r="6" fill="#d28e05"/><text x="878" y="299" fill="#efefef">Claude</text><text x="990" y="299" fill="#9c9c9c" font-size="12">prefill</text>
+    <rect x="840" y="326" width="220" height="44" rx="12" fill="#161b22" stroke="#30363d"/><circle cx="862" cy="348" r="6" fill="#9887ef"/><text x="878" y="353" fill="#efefef">Ollama on your LAN</text>
+    <rect x="840" y="380" width="220" height="44" rx="12" fill="#161b22" stroke="#30363d" stroke-dasharray="4 4"/><text x="862" y="407" fill="#9c9c9c">+ any OpenAI-compatible API</text>
+    <rect x="840" y="448" width="220" height="44" rx="12" fill="#161b22" stroke="#30363d"/><text x="862" y="475" fill="#efefef">Web search</text><text x="950" y="475" fill="#9c9c9c" font-size="12">Google · Serper</text>
+  </g>
+
+  <!-- curved links -->
+  <g fill="none" stroke="#9c9c9c" stroke-width="1.6" stroke-linecap="round">
+    <path d="M260 250 C300 250 320 195 368 193" marker-end="url(#ah)"/>
+    <path d="M368 205 C315 210 300 300 262 302" marker-end="url(#ah)" stroke-dasharray="5 5"/>
+    <path d="M730 262 C790 262 790 132 838 132" marker-end="url(#ah)" stroke="#338ced"/>
+    <path d="M730 268 C795 268 790 186 838 186" marker-end="url(#ah)" stroke="#e76624"/>
+    <path d="M730 274 C790 274 800 240 838 240" marker-end="url(#ah)" stroke="#00a888"/>
+    <path d="M730 280 C790 280 800 294 838 294" marker-end="url(#ah)" stroke="#d28e05"/>
+    <path d="M730 286 C790 290 790 348 838 348" marker-end="url(#ah)" stroke="#9887ef"/>
+    <path d="M730 360 C800 380 790 470 838 470" marker-end="url(#ah)" stroke="#00a888" stroke-dasharray="5 5"/>
+  </g>
+  <text x="272" y="240" fill="#9c9c9c" font-size="11.5">POST /api/chat</text>
+  <text x="270" y="326" fill="#9c9c9c" font-size="11.5">tokens (SSE)</text>
+</svg>

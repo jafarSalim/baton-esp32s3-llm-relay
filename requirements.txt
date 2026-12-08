@@ -1,0 +1,9 @@
+# The Baton server itself (python3 -m baton) uses the standard library only.
+# These are for the tests, the experiments, the figures and the demo recordings.
+pytest>=8
+rapidfuzz>=3
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pillow>=10
+playwright>=1.45      # demo/record.py only

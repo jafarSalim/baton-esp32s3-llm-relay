@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+firmware/baton_esp32s3/build/
+.venv/
+*.webm

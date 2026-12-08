@@ -1,0 +1,30 @@
+E1 restart    exact 1.000  edit/seam    0.00  t50  46.79s  gap50  2.38s  out/answer 2.30
+E1 naive      exact 0.068  edit/seam  243.47  t50  13.14s  gap50  2.44s  out/answer 1.13
+E1 anchor-raw exact 0.000  edit/seam  108.07  t50  12.60s  gap50  2.39s  out/answer 1.03
+E1 baton      exact 0.870  edit/seam    2.44  t50  12.71s  gap50  2.61s  out/answer 1.03
+E1 baton+pf   exact 0.907  edit/seam    0.52  t50  12.58s  gap50  2.59s  out/answer 1.01
+E2 compliance 0.00: baton 0.694  raw 0.031  naive 0.087
+E2 compliance 0.20: baton 0.725  raw 0.025  naive 0.087
+E2 compliance 0.40: baton 0.744  raw 0.019  naive 0.087
+E2 compliance 0.60: baton 0.794  raw 0.006  naive 0.087
+E2 compliance 0.70: baton 0.806  raw 0.000  naive 0.087
+E2 compliance 0.80: baton 0.850  raw 0.000  naive 0.087
+E2 compliance 0.90: baton 0.875  raw 0.000  naive 0.087
+E2 compliance 0.95: baton 0.912  raw 0.000  naive 0.087
+E2 compliance 1.00: baton 0.925  raw 0.000  naive 0.087
+E2 1 free providers: baton 0.994 (0.7 seams)
+E2 2 free providers: baton 0.887 (1.8 seams)
+E2 3 free providers: baton 0.887 (2.8 seams)
+E2 4 free providers: baton 0.812 (3.9 seams)
+E2 5 free providers: baton 0.762 (4.9 seams)
+E2 6 free providers: baton 0.731 (6.0 seams)
+E2 7 free providers: baton 0.688 (7.0 seams)
+E2 8 free providers: baton 0.662 (8.0 seams)
+E3 done
+E4 {'clean+space': 0.955, 'clean-nospace': 0.895, 'echo-exact': 1.0, 'echo-partial': 0.93, 'repeat-clause': 0.998, 'preamble+echo': 0.927, 'preamble-only': 0.733, 'restart': 0.978, 'fence-reopen': 1.0, 'midword-retype': 1.0}
+E5 instruction-faithful {'naive': 0.15, 'anchor-raw': 0.0, 'baton': 0.84}
+E5 chatty {'naive': 0.005, 'anchor-raw': 0.0, 'baton': 0.81}
+E5 stubborn (restarts) {'naive': 0.005, 'anchor-raw': 0.0, 'baton': 0.8}
+E5 sloppy spacing {'naive': 0.07, 'anchor-raw': 0.015, 'baton': 0.67}
+E5 typical (default) {'naive': 0.05, 'anchor-raw': 0.0, 'baton': 0.815}
+written results/relay.json in 270 s
