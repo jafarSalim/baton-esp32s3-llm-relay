@@ -130,7 +130,7 @@ Restart is always exact for a simple reason: it throws the partial answer away. 
   <br><sub>One answer from the simulator, replayed on its own clock. The ring is the share of the right answer on screen, counted from the start, so text after the first wrong character does not count.</sub>
 </p>
 
-Everything below the table is about how those numbers were produced and how far they can be trusted. The most important caveat up front: **the models in these experiments are simulated**. Their speeds come from published measurements and their behaviour when asked to continue is modelled and then swept, because a fair comparison needs the right answer to be known in advance. The [method section](#how-the-results-were-measured) explains this properly.
+How these numbers were produced is described in [How the results were measured](#how-the-results-were-measured).
 
 ## Build one
 
