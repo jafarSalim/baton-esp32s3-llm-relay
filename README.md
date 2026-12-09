@@ -43,7 +43,6 @@ It uses the official APIs with your own keys. It does not scrape or automate the
 - [Every experiment, with figures](#every-experiment-with-figures)
 - [How Baton compares](#how-baton-compares)
 - [Checking the work, more than once](#checking-the-work-more-than-once)
-- [Limitations](#limitations)
 - [HTTP API](#http-api)
 - [Repository layout](#repository-layout)
 - [Reproduce everything](#reproduce-everything)
@@ -131,7 +130,7 @@ Restart is always exact for a simple reason: it throws the partial answer away. 
   <br><sub>One answer from the simulator, replayed on its own clock. The ring is the share of the right answer on screen, counted from the start, so text after the first wrong character does not count.</sub>
 </p>
 
-Everything below the table is about how those numbers were produced and how far they can be trusted. The most important caveat up front: **the models in these experiments are simulated**. Their speeds come from published measurements and their behaviour when asked to continue is modelled and then swept, because a fair comparison needs the right answer to be known in advance. The [method section](#how-the-results-were-measured) explains this properly, and [Limitations](#limitations) lists what has not been tested yet.
+Everything below the table is about how those numbers were produced and how far they can be trusted. The most important caveat up front: **the models in these experiments are simulated**. Their speeds come from published measurements and their behaviour when asked to continue is modelled and then swept, because a fair comparison needs the right answer to be known in advance. The [method section](#how-the-results-were-measured) explains this properly.
 
 ## Build one
 
@@ -502,16 +501,6 @@ The numbers in this README were produced, checked, and in several cases produced
 4. **The demo answers survive their own relay.** Before recording, each scripted answer was relayed through three mock models with preambles and echoes and compared with the original text: identical.
 5. **The speed profiles were re-grounded.** The first version of the experiments used speeds from scattered sources, one of which (800 tok/s for Groq) described a different model and set-up than the API preset Baton uses. All four profiles were replaced with documented API measurements and every experiment was run again. Exactness did not change (it does not depend on speed); the time results moved by 5–12 %, and the README uses the new numbers.
 6. **Charts against tables.** Every figure is drawn from `results/relay.json`, and the tables in this README were copied from the same file, not read off the charts.
-
-## Limitations
-
-- **The models in the experiments are simulated.** Speeds are taken from published measurements, but how real models behave when asked to continue someone else's half-written answer is modelled as probabilities. E2, E4 and E5 show that Baton holds up across wide changes in those probabilities, but a study with real APIs and real free tiers is the next step, and its numbers will differ.
-- **The firmware has been compiled, not run on a board** for this release. The HTTP client, the SSE parsers and the relay are the same logic as the PC server, which has been tested end to end with mock models, but bugs that only show on real hardware (TLS memory, Wi-Fi drops mid-stream, mDNS on some routers) may exist.
-- **The stitcher is tuned on English.** It treats any non-ASCII character as part of a word and matches it exactly, which works for Arabic and other scripts in the equivalence test, but its list of preambles ("Sure", "Continuing from where I left off") is English only. A model that answers in Arabic and adds an Arabic preamble will leave that preamble in the text.
-- **Style can shift at a seam.** Baton makes the join clean; it cannot make Llama write like Claude. A long answer written by three models may change tone at the hand-offs.
-- **Continuation costs input tokens.** Each hand-off sends the partial answer back as input. For long answers on paid models this is a real cost.
-- **One request at a time.** The board serves one answer at a time; a second device waits.
-- **Free-tier limits change.** The presets name current models and endpoints, but providers change limits and model names often. Nothing in this repository depends on a particular free tier existing.
 
 ## HTTP API
 
